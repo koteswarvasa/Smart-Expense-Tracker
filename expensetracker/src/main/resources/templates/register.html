@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Register | Expense Tracker</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.card {
+    border-radius: 15px;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.form-control, .form-select {
+    border-radius: 10px;
+}
+
+.btn-custom {
+    background: #667eea;
+    border: none;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.btn-custom:hover {
+    background: #5a67d8;
+    transform: scale(1.02);
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+}
+
+.password-toggle {
+    cursor: pointer;
+    position: absolute;
+    right: 15px;
+    top: 38px;
+}
+
+@keyframes fadeIn {
+    from { opacity:0; transform: translateY(20px); }
+    to { opacity:1; transform: translateY(0); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow-lg p-4">
+
+                <h2 class="text-center mb-3">Create Account 🚀</h2>
+
+                <form th:action="@{/register}" method="post" th:object="${user}">
+
+                    <!-- Name -->
+                    <div class="mb-3">
+                        <label>Full Name</label>
+                        <input type="text" th:field="*{name}" class="form-control" placeholder="Enter your name">
+                    </div>
+
+                    <!-- Email -->
+                    <div class="mb-3">
+                        <label>Email</label>
+                        <input type="email" th:field="*{email}" class="form-control" placeholder="Enter your email">
+                    </div>
+
+                    <!-- Password -->
+                    <div class="mb-3 position-relative">
+                        <label>Password</label>
+                        <input type="password" id="password" th:field="*{password}" class="form-control" placeholder="Enter password">
+                        <span class="password-toggle" onclick="togglePassword()">👁</span>
+                    </div>
+
+                    <!-- Role (NEW FIELD) -->
+                    <div class="mb-3">
+                        <label>Role</label>
+                        <select th:field="*{role}" class="form-select">
+                            <option value="">Select Role</option>
+                            <option value="USER">User</option>
+                            <option value="ADMIN">Admin</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-custom w-100 text-white">Register</button>
+
+                </form>
+
+                <div class="text-center mt-3">
+                    Already have an account? <a href="/login">Login</a>
+                </div>
+
+                <div class="text-center mt-2 text-muted">
+                    © 2026 Expense Tracker
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- JS -->
+<script>
+function togglePassword() {
+    const pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>
