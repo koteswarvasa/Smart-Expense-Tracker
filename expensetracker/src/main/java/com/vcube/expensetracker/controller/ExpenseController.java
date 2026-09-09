@@ -39,11 +39,10 @@ public class ExpenseController {
 	@PostMapping("/save-expense")
 	public String saveExpense(@ModelAttribute Expense67 expense, Principal principal) {
 
-		// ✅ SET USER
+		
 		User67 user = userRepo.findByEmail(principal.getName()).get();
 		expense.setUser(user);
 
-		// ✅ SET CATEGORY
 		if (expense.getCategory() != null && expense.getCategory().getId() != null) {
 			Category67 category = service.getCategoryById(expense.getCategory().getId());
 			expense.setCategory(category);
