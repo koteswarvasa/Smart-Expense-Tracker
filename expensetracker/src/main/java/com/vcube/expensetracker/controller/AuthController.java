@@ -29,12 +29,12 @@ public class AuthController {
 
     @GetMapping("/register")
     public String registerPage(Model model) {
-        model.addAttribute("user", new User67()); // ✅ FIXED
+        model.addAttribute("user", new User67()); 
         return "register";
     }
 
     @PostMapping("/register")
-    public String register(@ModelAttribute User67 user) { // ✅ FIXED
+    public String register(@ModelAttribute User67 user) { 
 
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setRole("USER");
